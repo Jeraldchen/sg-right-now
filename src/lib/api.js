@@ -107,6 +107,8 @@ export const fetchForecast = () =>
     return {
       timestamp: item.update_timestamp,
       validText: item.valid_period?.text,
+      validStart: item.valid_period?.start,
+      validEnd: item.valid_period?.end,
       areas: data.area_metadata.map((a) => ({
         name: a.name,
         lat: a.label_location.latitude,

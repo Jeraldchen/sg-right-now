@@ -11,6 +11,17 @@
   --bad: #b91c1c;
   --hint-bg: #f8f6ff;
   --hint-border: #8b7fd6;
+  /* Mood tints for state-driven cards */
+  --tint-sun: #fff6dd;
+  --tint-cloud: #eef1f4;
+  --tint-rain: #e3f0fb;
+  --tint-storm: #ece6fb;
+  --tint-haze: #f1ede6;
+  --tint-night: #e7e9f6;
+  --tint-good: #e6f6ec;
+  --tint-low: #fdf1de;
+  --tint-none: #fbe7e7;
+  --taxi: #d99a00;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
@@ -26,6 +37,16 @@
     --bad: #f87171;
     --hint-bg: #1d1a2e;
     --hint-border: #a99cf0;
+    --tint-sun: #2a2412;
+    --tint-cloud: #1c252d;
+    --tint-rain: #142636;
+    --tint-storm: #231b38;
+    --tint-haze: #27231c;
+    --tint-night: #191c33;
+    --tint-good: #13281c;
+    --tint-low: #2b2212;
+    --tint-none: #2e1719;
+    --taxi: #fbbf24;
   }
 }
 
@@ -109,6 +130,47 @@ ul.plain li { padding: 3px 0; }
 .services li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding: 5px 0; border-top: 1px solid var(--border); }
 .svc { min-width: 3.2em; font-weight: 700; color: var(--accent); }
 .arrival { display: inline-flex; gap: 4px; align-items: center; }
+
+/* ---- Mood tints (card backgrounds and chips) ---- */
+.mood-sun { background: var(--tint-sun); }
+.mood-cloud { background: var(--tint-cloud); }
+.mood-rain { background: var(--tint-rain); }
+.mood-storm { background: var(--tint-storm); }
+.mood-haze { background: var(--tint-haze); }
+.mood-night { background: var(--tint-night); }
+.mood-taxi-good { background: var(--tint-good); }
+.mood-taxi-low { background: var(--tint-low); }
+.mood-taxi-none { background: var(--tint-none); }
+.card { transition: background-color 0.6s ease; }
+
+/* ---- Forecast ---- */
+.fc-main { display: flex; align-items: center; gap: 12px; }
+.fc-icon { font-size: 2.8rem; line-height: 1; font-style: normal; }
+.fc-tip { margin: 10px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--card); font-weight: 500; }
+.fc-window { margin-top: 10px; }
+.bar { height: 6px; border-radius: 99px; background: var(--border); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--hint-border); border-radius: 99px; }
+.fc-around-label { margin: 10px 0 4px; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; }
+.chip { font-size: 0.8rem; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); }
+
+/* ---- Taxi radar ---- */
+.taxi-body { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
+.taxi-stats { flex: 1; min-width: 150px; }
+.taxi-stats .big { margin-top: 6px; }
+.unit { font-size: 0.85rem; font-weight: 500; color: var(--muted); }
+.level { font-size: 0.8rem; }
+.radar { width: 140px; height: 140px; flex: none; }
+.radar-ring { fill: none; stroke: var(--border); stroke-width: 1.5; }
+.radar-axis { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 4; }
+.radar-label { font-size: 9px; fill: var(--muted); text-anchor: middle; }
+.radar-sweep path { fill: var(--taxi); opacity: 0.12; }
+.radar-sweep { transform-origin: 100px 100px; animation: sweep 4s linear infinite; }
+@keyframes sweep { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .radar-sweep { animation: none; } }
+.taxi { fill: var(--taxi); opacity: 0.85; }
+.taxi-closest { opacity: 1; stroke: var(--text); stroke-width: 1.5; }
+.radar-you { fill: #2563eb; stroke: #fff; stroke-width: 2; }
 
 .link { background: none; border: 0; padding: 6px 0 0; color: var(--accent); font-weight: 600; cursor: pointer; }
 .cam { width: 100%; border-radius: 8px; margin-top: 6px; display: block; }

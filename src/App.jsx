@@ -51,7 +51,8 @@ export default function App() {
       taxis: taxis.data ? nearest(taxis.data.points, place, { maxKm: RADIUS.taxis }) : [],
       rainStation: rain.data ? nearest(rain.data.stations, place, { limit: 1 })[0] : null,
       rainAround: rain.data ? nearest(rain.data.stations, place, { maxKm: RADIUS.rainArea }) : [],
-      forecastArea: forecast.data ? nearest(forecast.data.areas, place, { limit: 1 })[0] : null,
+      // First = your area; the next three show what's around you.
+      forecastAreas: forecast.data ? nearest(forecast.data.areas, place, { limit: 4 }) : [],
       camera: cameras.data ? nearest(cameras.data.cameras, place, { limit: 1 })[0] : null,
     };
   }, [place, stops.data, carparks.data, taxis.data, rain.data, forecast.data, cameras.data]);
@@ -74,9 +75,9 @@ export default function App() {
       {place && near && (
         <main className="cards">
           <WeatherCard rain={rain} near={near} lightning={lightning} flood={flood} />
-          <ForecastCard forecast={forecast} area={near.forecastArea} />
+          <ForecastCard forecast={forecast} areas={near.forecastAreas} />
           <BusCard stops={near.stops} radiusKm={RADIUS.stops} />
-          <TaxiCard taxis={taxis} nearby={near.taxis} radiusKm={RADIUS.taxis} />
+          <TaxiCard taxis={taxis} nearby={near.taxis} radiusKm={RADIUS.taxis} place={place} />
           <CarparkCard lots={lots} nearby={near.carparks} radiusKm={RADIUS.carparks} />
           <CameraCard cameras={cameras} camera={near.camera} />
         </main>
